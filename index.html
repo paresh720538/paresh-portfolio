@@ -31,6 +31,18 @@
     />
     <meta name="twitter:image" content="https://pareshtripathy.dev/og.png" />
     <link rel="canonical" href="https://pareshtripathy.dev/" />
+    <!-- Set path-correct canonical immediately so SPA routes are not treated as home alternates -->
+    <script>
+      (function () {
+        var origin = 'https://pareshtripathy.dev'
+        var path = location.pathname.replace(/\/+$/, '') || '/'
+        var href = origin + (path === '/' ? '/' : path)
+        var link = document.querySelector('link[rel="canonical"]')
+        if (link) link.setAttribute('href', href)
+        var og = document.querySelector('meta[property="og:url"]')
+        if (og) og.setAttribute('content', href)
+      })()
+    </script>
     <title>Paresh Tripathy | Senior Python Developer (Django, FastAPI) — Noida</title>
     <script type="application/ld+json">
       {

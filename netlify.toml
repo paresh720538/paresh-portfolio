@@ -15,6 +15,13 @@
   status = 301
   force = true
 
+# Collapse trailing-slash duplicates (/projects/ → /projects) before SPA fallback
+[[redirects]]
+  from = "/*/"
+  to = "/:splat"
+  status = 301
+  force = true
+
 # Static files must win over the SPA fallback.
 [[redirects]]
   from = "/resume.pdf"

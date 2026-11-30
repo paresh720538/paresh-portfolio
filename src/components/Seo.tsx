@@ -9,11 +9,17 @@ type SeoProps = {
   noindex?: boolean
 }
 
+function normalizePath(path: string) {
+  if (!path || path === '/') return '/'
+  return path.replace(/\/+$/, '') || '/'
+}
+
 export function Seo({ title, description, path = '/', image, noindex = false }: SeoProps) {
   const { site, profile } = useContent()
   const fullTitle = title ? `${title} — ${site.siteName}` : site.defaultTitle
   const desc = description ?? site.defaultDescription
-  const url = `${site.siteUrl}${path === '/' ? '/' : path}`
+  const cleanPath = normalizePath(path)
+  const url = `${site.siteUrl}${cleanPath === '/' ? '/' : cleanPath}`
   const ogImage = image
     ? image.startsWith('http')
       ? image
