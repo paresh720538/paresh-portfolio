@@ -15,10 +15,28 @@
   status = 301
   force = true
 
-# Collapse trailing-slash duplicates (/projects/ → /projects) before SPA fallback
+# Collapse known trailing-slash duplicates (avoid /*/ which can self-redirect on Netlify)
 [[redirects]]
-  from = "/*/"
-  to = "/:splat"
+  from = "/projects/"
+  to = "/projects"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/experience/"
+  to = "/experience"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/resume/"
+  to = "/resume"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/:slug/"
+  to = "/projects/:slug"
   status = 301
   force = true
 
