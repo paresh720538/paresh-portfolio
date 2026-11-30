@@ -2,6 +2,13 @@
   command = "npm run build"
   publish = "dist"
 
+# Prevent Netlify "Pretty URLs" from adding/removing trailing slashes (causes loops with SPAs)
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = false
+
 # Default Netlify subdomain → primary custom domain
 [[redirects]]
   from = "https://paresh-portfolio-537.netlify.app/*"
@@ -12,31 +19,6 @@
 [[redirects]]
   from = "http://paresh-portfolio-537.netlify.app/*"
   to = "https://pareshtripathy.dev/:splat"
-  status = 301
-  force = true
-
-# Collapse known trailing-slash duplicates (avoid /*/ which can self-redirect on Netlify)
-[[redirects]]
-  from = "/projects/"
-  to = "/projects"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/experience/"
-  to = "/experience"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/resume/"
-  to = "/resume"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/projects/:slug/"
-  to = "/projects/:slug"
   status = 301
   force = true
 
