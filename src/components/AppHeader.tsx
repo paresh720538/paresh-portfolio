@@ -72,7 +72,7 @@ export function AppHeader() {
           navigate('/')
         }}
       >
-        <BrandLogo withWordmark wordmark={profile.name} size={28} />
+        <BrandLogo withWordmark wordmark={profile.name} size={32} />
       </HeaderName>
       <HeaderNavigation aria-label="Primary">
         {site.navigation.map((item) => (
