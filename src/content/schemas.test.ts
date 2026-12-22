@@ -7,6 +7,7 @@ import {
   ProfileSchema,
   ProjectSchema,
   ProjectsSchema,
+  ResumeSchema,
   SiteSchema,
   SkillsSchema,
 } from './schemas'
@@ -38,6 +39,10 @@ describe('content fixtures', () => {
 
   it('validates site.json', () => {
     expect(() => SiteSchema.parse(load('site.json'))).not.toThrow()
+  })
+
+  it('validates resume.json', () => {
+    expect(() => ResumeSchema.parse(load('resume.json'))).not.toThrow()
   })
 
   it('rejects duplicate project slugs', () => {

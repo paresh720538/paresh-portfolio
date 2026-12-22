@@ -6,6 +6,7 @@ export type {
   Projects,
   Project,
   Site,
+  Resume,
   Metric,
 } from './schemas'
 

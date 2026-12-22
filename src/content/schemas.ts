@@ -23,6 +23,7 @@ export const ProfileSchema = z.object({
   /** Optional headshot path/URL. Empty string shows initials avatar. */
   avatarUrl: pathOrUrl.or(z.literal('')),
   resumeUrl: pathOrUrl,
+  resumeDocxUrl: pathOrUrl,
   calendarUrl: httpUrl,
   metrics: z.array(MetricSchema).min(1),
 })
@@ -175,12 +176,48 @@ export const SiteSchema = z.object({
   footerText: z.string().min(1),
 })
 
+export const ResumeSkillSchema = z.object({
+  label: z.string().min(1),
+  value: z.string().min(1),
+})
+
+export const ResumeProjectSchema = z.object({
+  name: z.string().min(1),
+  bullets: z.array(z.string().min(1)).min(1),
+})
+
+export const ResumeRoleSchema = z.object({
+  title: z.string().min(1),
+  company: z.string().min(1),
+  location: z.string().min(1),
+  dates: z.string().min(1),
+  intro: z.string(),
+  projects: z.array(ResumeProjectSchema).min(1),
+})
+
+export const ResumeSchema = z.object({
+  name: z.string().min(1),
+  title: z.string().min(1),
+  contact: z.string().min(1),
+  links: z.string().min(1),
+  summary: z.string().min(1),
+  skills: z.array(ResumeSkillSchema).min(1),
+  experience: z.array(ResumeRoleSchema).min(1),
+  education: z.object({
+    degree: z.string().min(1),
+    school: z.string().min(1),
+    dates: z.string().min(1),
+    detail: z.string().min(1),
+  }),
+})
+
 export const ContentBundleSchema = z.object({
   profile: ProfileSchema,
   skills: SkillsSchema,
   experience: ExperienceSchema,
   projects: ProjectsSchema,
   site: SiteSchema,
+  resume: ResumeSchema,
 })
 
 export type Profile = z.infer<typeof ProfileSchema>
@@ -189,5 +226,6 @@ export type Experience = z.infer<typeof ExperienceSchema>
 export type Projects = z.infer<typeof ProjectsSchema>
 export type Project = z.infer<typeof ProjectSchema>
 export type Site = z.infer<typeof SiteSchema>
+export type Resume = z.infer<typeof ResumeSchema>
 export type ContentBundle = z.infer<typeof ContentBundleSchema>
 export type Metric = z.infer<typeof MetricSchema>

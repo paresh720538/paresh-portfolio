@@ -3,6 +3,7 @@ import {
   ExperienceSchema,
   ProfileSchema,
   ProjectsSchema,
+  ResumeSchema,
   SiteSchema,
   SkillsSchema,
   type ContentBundle,
@@ -17,12 +18,13 @@ async function fetchJson(path: string): Promise<unknown> {
 }
 
 export async function loadContent(): Promise<ContentBundle> {
-  const [profile, skills, experience, projects, site] = await Promise.all([
+  const [profile, skills, experience, projects, site, resume] = await Promise.all([
     fetchJson('/content/profile.json'),
     fetchJson('/content/skills.json'),
     fetchJson('/content/experience.json'),
     fetchJson('/content/projects.json'),
     fetchJson('/content/site.json'),
+    fetchJson('/content/resume.json'),
   ])
 
   const bundle = {
@@ -31,6 +33,7 @@ export async function loadContent(): Promise<ContentBundle> {
     experience: ExperienceSchema.parse(experience),
     projects: ProjectsSchema.parse(projects),
     site: SiteSchema.parse(site),
+    resume: ResumeSchema.parse(resume),
   }
 
   return ContentBundleSchema.parse(bundle)

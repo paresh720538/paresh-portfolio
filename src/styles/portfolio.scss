@@ -1080,8 +1080,138 @@ img.profile-avatar {
   cursor: pointer;
 }
 
-.resume-preview {
+.resume-doc {
+  margin-top: $spacing-07;
+  padding: $spacing-07 $spacing-06;
+  border: 1px solid $border-subtle-01;
+  background: $layer-01;
+
+  @include breakpoint('md') {
+    padding: $spacing-08;
+  }
+}
+
+.resume-doc__header {
+  margin-bottom: $spacing-06;
+  padding-bottom: $spacing-05;
+  border-bottom: 1px solid $border-subtle-01;
+}
+
+.resume-doc__name {
+  @include type-style('heading-04');
+  margin: 0 0 $spacing-02;
+  color: $text-primary;
+}
+
+.resume-doc__title {
+  @include type-style('heading-compact-01');
+  margin: 0 0 $spacing-03;
+  color: $link-primary;
+}
+
+.resume-doc__contact {
+  @include type-style('body-compact-01');
+  margin: 0;
+  color: $text-secondary;
+}
+
+.resume-doc__section {
   margin-top: $spacing-06;
+}
+
+.resume-doc__heading {
+  @include type-style('heading-compact-02');
+  margin: 0 0 $spacing-04;
+  padding-bottom: $spacing-02;
+  border-bottom: 1px solid $border-subtle-01;
+  color: $text-primary;
+}
+
+.resume-doc__body,
+.resume-doc__intro {
+  @include type-style('body-01');
+  margin: 0;
+  color: $text-primary;
+}
+
+.resume-doc__intro {
+  margin: $spacing-03 0 0;
+}
+
+.resume-doc__skills {
+  display: grid;
+  gap: $spacing-03;
+  margin: 0;
+}
+
+.resume-doc__skill {
+  display: grid;
+  gap: $spacing-02;
+
+  @include breakpoint('md') {
+    grid-template-columns: 9.5rem 1fr;
+    gap: $spacing-04;
+  }
+
+  dt {
+    @include type-style('heading-compact-01');
+    margin: 0;
+    color: $text-primary;
+  }
+
+  dd {
+    @include type-style('body-01');
+    margin: 0;
+    color: $text-secondary;
+  }
+}
+
+.resume-doc__role {
+  margin-top: $spacing-06;
+}
+
+.resume-doc__role-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $spacing-02 $spacing-05;
+}
+
+.resume-doc__role-title {
+  @include type-style('heading-compact-01');
+  margin: 0;
+  color: $text-primary;
+}
+
+.resume-doc__dates {
+  @include type-style('label-01');
+  margin: 0;
+  color: $text-secondary;
+  white-space: nowrap;
+}
+
+.resume-doc__project {
+  margin-top: $spacing-04;
+}
+
+.resume-doc__project-name {
+  @include type-style('heading-compact-01');
+  margin: 0 0 $spacing-03;
+  color: $text-primary;
+}
+
+.resume-doc__bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: $text-secondary;
+
+  li + li {
+    margin-top: $spacing-02;
+  }
+}
+
+.resume-preview {
+  margin-top: $spacing-08;
 }
 
 .resume-preview__hint {
@@ -1091,8 +1221,8 @@ img.profile-avatar {
 .resume-frame {
   display: block;
   width: 100%;
-  min-height: 70vh;
-  height: 75vh;
+  min-height: 42vh;
+  height: 52vh;
   border: 1px solid $border-subtle-01;
   background: $layer-01;
 }

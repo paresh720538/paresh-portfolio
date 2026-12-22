@@ -30,6 +30,12 @@
   force = false
 
 [[redirects]]
+  from = "/Paresh_Tripathy_Resume.docx"
+  to = "/Paresh_Tripathy_Resume.docx"
+  status = 200
+  force = false
+
+[[redirects]]
   from = "/avatar.jpg"
   to = "/avatar.jpg"
   status = 200
