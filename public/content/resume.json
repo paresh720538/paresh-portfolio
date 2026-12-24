@@ -2,12 +2,12 @@
   "name": "Paresh Tripathy",
   "title": "Senior Software Engineer | Python, FastAPI, Cloud",
   "contact": "Noida, Uttar Pradesh | +91 7205384589 | pareshtripathy071@gmail.com",
-  "links": "LinkedIn: linkedin.com/in/paresh-tripathy-9a3441256 | GitHub: github.com/paresh720538 | Portfolio: pareshtripathy.dev",
+  "links": "LinkedIn: https://linkedin.com/in/paresh-tripathy-9a3441256 | GitHub: https://github.com/paresh720538 | Portfolio: https://pareshtripathy.dev",
   "summary": "Senior Software Engineer with nearly 4 years building Python microservices, cloud platforms, and mobile backends with FastAPI, Django, Flask, PostgreSQL, AWS, and GCP. Delivered production systems for AI virtual try-on, logistics, healthcare, and real estate using Kubernetes, Dapr, Redis, CI/CD, and secure API design.",
   "skills": [
     {
       "label": "Languages",
-      "value": "Python, JavaScript, SQL, Dart (Flutter)"
+      "value": "Python, JavaScript, SQL, Dart (Flutter), React, React Native"
     },
     {
       "label": "Backend",
@@ -15,7 +15,7 @@
     },
     {
       "label": "Cloud and DevOps",
-      "value": "AWS, GCP, Docker, Kubernetes, Helm, GitLab CI, Argo CD, Flux CD"
+      "value": "AWS, GCP, Docker, Kubernetes, Helm, Traefik, GitLab CI, Argo CD, Flux CD"
     },
     {
       "label": "Data",
@@ -37,9 +37,10 @@
         {
           "name": "Klosiq (Virtual Try-On Application)",
           "bullets": [
-            "Owned backend architecture and built FastAPI, gRPC, and Dapr microservices that power Flutter Android and iOS try-on for garments and accessories.",
+            "Owned backend architecture across accounts, try-on, looks-sharing, and recommendation; built FastAPI, gRPC, and Dapr services for Flutter try-on, and contributed Flutter features plus cloud deployment.",
+            "Routed mobile traffic through a Traefik gateway on GKE, with PostgreSQL, Redis, and GCS for accounts, looks, cache, and model assets.",
             "Deployed Leffa diffusion try-on on Nova AI GPU through ComfyUI and rolled iterative model updates across GPU and GCP CPU services.",
-            "Shipped on-device ObjectBox storage, encrypted private look sharing, MobileNetV3 classification, and ML Kit / Apple Vision background removal before GPU inference.",
+            "Designed on-device ObjectBox storage with encrypted private look sharing, shipped MobileNetV3 classification and ML Kit / Apple Vision background removal, and built FashionSigLIP recommendation on GCP CPU services.",
             "Orchestrated GCP CPU services with GCS and PostgreSQL, used Redis and Dapr pub/sub for async try-on jobs, and released with Docker, Kubernetes, Helm, and Flux CD."
           ]
         },
@@ -47,9 +48,10 @@
           "name": "Retyre (Tyre Recycling Platform)",
           "bullets": [
             "Designed a 3-service tyre recycling platform with FastAPI, gRPC, and Dapr on GCP; built the React Admin portal and React Native Customer and Driver apps for iOS and Android.",
-            "Implemented Kanidm central authentication and geo-aware registration within approximately 10 km of recycling sites, with automated booking routing and driver slot assignment.",
-            "Built WebSocket driver tracking and customer-driver chat with Redis caching and PostgreSQL payments.",
-            "Deployed on GCP Compute Engine with GCS using Docker, Kubernetes, Helm, Argo CD, and Flux CD for GitOps releases."
+            "Implemented Kanidm central authentication across Admin, Customer, and Driver services for unified identity and access control.",
+            "Implemented geo-aware customer registration within approximately 10 km of recycling sites, with automated booking routing and driver slot assignment.",
+            "Built WebSocket driver tracking and customer-driver chat, using Redis for caching and messaging and PostgreSQL for tyre-count-based payments.",
+            "Deployed on GCP using Docker, Buildah, Kubernetes, Helm, OpenTofu, Ansible, Argo CD, Flux CD, and Headlamp."
           ]
         }
       ]
@@ -65,15 +67,19 @@
           "name": "Real Estate Market Application",
           "bullets": [
             "Developed a real estate marketplace API with Django REST Framework and PostgreSQL for end-to-end property buying and selling workflows.",
-            "Integrated Celery for async updates, Sumsub for document verification, and Razorpay for payments, including global property search and tour booking messaging."
+            "Integrated Celery for async listing updates and booking notifications across marketplace workflows.",
+            "Integrated Sumsub for document verification and Razorpay for payments, including checkout and settlement flows.",
+            "Built global property search and two-way tour booking messaging for property viewing requests."
           ]
         },
         {
           "name": "Healthcare Cell Analysis Platform",
           "bullets": [
-            "Built cloud cell-analysis software with Flask, MySQL, and AWS (EC2, ECS, S3, ALB), containerized with Docker, and automated multi-tenant provisioning.",
+            "Built cloud cell-analysis software with Flask, MySQL, and AWS (EC2, ECS, S3, ALB), containerized with Docker.",
+            "Automated multi-tenant provisioning for analysis environments.",
             "Reduced average API response time by ~40% through MySQL query tuning, caching, and fewer S3/metadata round-trips.",
-            "Automated PCA/PLS analysis, moved PDF generation to the backend with secure S3 upload and download, and shipped an offline Docker variant for restricted environments."
+            "Automated PCA/PLS analysis for cell-analysis reporting.",
+            "Moved PDF generation to the backend with pdfkit, enabled secure S3 upload and download, and shipped an offline Docker variant for restricted environments."
           ]
         }
       ]
@@ -89,8 +95,10 @@
           "name": "CRS Application",
           "bullets": [
             "Built a FastAPI CRS backend for workforce attendance at ~40k employees and ~3.6M attendance records per month, with JWT and OAuth2 API security.",
+            "Stored attendance data in PostgreSQL and processed monthly loads with Pandas and NumPy DataFrames.",
             "Kept monthly load windows within operational limits using batch DataFrame inserts, multithreading, semaphores, and connection pooling.",
-            "Built the React UI for CRS workflows, improved analytical report queries with indexing and caching, and documented APIs in Swagger UI."
+            "Improved analytical report queries with indexing and caching.",
+            "Built the React UI for CRS workflows and documented APIs in Swagger UI."
           ]
         }
       ]
